@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Node ${{ matrix.node }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        node: [22, 24]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Syntax check
+        shell: bash
+        run: |
+          for file in backend.cjs lib/relay.cjs lib/appSync.cjs i18n.mjs ui.mjs scripts/refresh-manifest.mjs test/relay.test.cjs; do
+            node --check "$file"
+          done
+      - name: Unit tests
+        run: node --test test/*.test.cjs
+      - name: Manifest is up to date
+        shell: bash
+        run: |
+          node scripts/refresh-manifest.mjs > /dev/null
+          git diff --exit-code -- manifest.json
