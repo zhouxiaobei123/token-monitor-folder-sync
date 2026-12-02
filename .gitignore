@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# Built plugin packages
+*.tmplugin
+*.zip
+
+# Local runtime output
+*.log
+relay-state.json
+app-sync-backup.json
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

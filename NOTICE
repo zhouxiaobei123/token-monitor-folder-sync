@@ -1,0 +1,23 @@
+Third-party notice
+==================
+
+This plugin bundles source files from the Token Monitor project so that the
+plugin can run the official Hub locally inside its Node backend.
+
+Upstream project: https://github.com/Javis603/token-monitor
+Upstream license: MIT (see vendor/LICENSE-token-monitor)
+Upstream version: 0.102.1 (package.json)
+Upstream source: main branch commit 897fe626e60b56d6b510a36aef627269bc004eb1
+Retrieved: 2026-12-02
+
+The following paths are copied from upstream without functional changes:
+
+  vendor/hub/server.js
+  vendor/shared/**
+
+The plugin itself (backend.cjs, ui.mjs, lib/**, panel.css, i18n.mjs,
+manifest.json, scripts/**, test/**, README files) is original work for this
+plugin and is licensed under the MIT License in LICENSE.
+
+Token Monitor is a trademark of its respective owner. This plugin is not an
+official Token Monitor release and is not endorsed by the upstream project.

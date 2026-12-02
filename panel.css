@@ -1,0 +1,174 @@
+.tfs-panel {
+  --tfs-text: var(--text, inherit);
+  --tfs-muted: var(--text-muted, rgba(127, 127, 127, 0.9));
+  --tfs-border: var(--border, rgba(127, 127, 127, 0.28));
+  --tfs-surface: var(--panel, rgba(127, 127, 127, 0.06));
+  --tfs-surface-strong: rgba(127, 127, 127, 0.12);
+  --tfs-accent: var(--accent, #4f8cff);
+  color: var(--tfs-text);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px;
+  min-width: 0;
+  font: inherit;
+}
+
+.tfs-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.tfs-heading { min-width: 0; }
+.tfs-title { margin: 0; font-size: 1.05em; font-weight: 650; letter-spacing: 0.01em; }
+.tfs-subtitle { margin: 3px 0 0; color: var(--tfs-muted); font-size: 0.82em; overflow-wrap: anywhere; }
+
+.tfs-badge {
+  flex: none;
+  border: 1px solid var(--tfs-border);
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 0.76em;
+  font-weight: 600;
+  color: var(--tfs-muted);
+  background: var(--tfs-surface);
+  white-space: nowrap;
+}
+.tfs-badge[data-state="applied"] { color: #2f9e63; border-color: rgba(47, 158, 99, 0.45); background: rgba(47, 158, 99, 0.12); }
+.tfs-badge[data-state="running"] { color: #3d7fe0; border-color: rgba(61, 127, 224, 0.45); background: rgba(61, 127, 224, 0.12); }
+.tfs-badge[data-state="notApplied"] { color: #b98216; border-color: rgba(185, 130, 22, 0.45); background: rgba(185, 130, 22, 0.12); }
+.tfs-badge[data-state="needsFolder"] { color: var(--tfs-muted); }
+.tfs-badge[data-state="error"] { color: #d9534f; border-color: rgba(217, 83, 79, 0.5); background: rgba(217, 83, 79, 0.12); }
+.tfs-badge[data-state="stopped"] { color: var(--tfs-muted); }
+
+.tfs-alerts { display: flex; flex-direction: column; gap: 8px; }
+.tfs-alert {
+  margin: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--tfs-border);
+  border-left-width: 3px;
+  border-radius: 8px;
+  background: var(--tfs-surface);
+  font-size: 0.82em;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.tfs-alert-error { border-left-color: #d9534f; }
+.tfs-alert-warn { border-left-color: #c58a1a; }
+.tfs-alert-info { border-left-color: var(--tfs-accent); }
+
+.tfs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 10px 16px;
+  padding: 12px;
+  border: 1px solid var(--tfs-border);
+  border-radius: 10px;
+  background: var(--tfs-surface);
+}
+.tfs-grid-row { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.tfs-grid-label { color: var(--tfs-muted); font-size: 0.74em; text-transform: uppercase; letter-spacing: 0.04em; }
+.tfs-grid-value { display: flex; align-items: center; gap: 6px; min-width: 0; font-size: 0.86em; overflow-wrap: anywhere; }
+
+.tfs-code {
+  font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+  font-size: 0.92em;
+  overflow-wrap: anywhere;
+}
+
+.tfs-link-button {
+  flex: none;
+  border: 0;
+  background: transparent;
+  color: var(--tfs-accent);
+  font: inherit;
+  font-size: 0.78em;
+  cursor: pointer;
+  padding: 2px 4px;
+}
+.tfs-link-button:disabled { opacity: 0.4; cursor: default; }
+
+.tfs-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.tfs-button {
+  border: 1px solid var(--tfs-border);
+  border-radius: 8px;
+  background: var(--tfs-surface);
+  color: var(--tfs-text);
+  font: inherit;
+  font-size: 0.82em;
+  font-weight: 550;
+  padding: 7px 12px;
+  cursor: pointer;
+  transition: background 120ms ease, border-color 120ms ease, opacity 120ms ease;
+}
+.tfs-button:hover:not(:disabled) { background: var(--tfs-surface-strong); }
+.tfs-button:disabled { opacity: 0.45; cursor: default; }
+.tfs-button.tfs-primary { border-color: color-mix(in srgb, var(--tfs-accent) 55%, var(--tfs-border)); background: color-mix(in srgb, var(--tfs-accent) 16%, transparent); }
+.tfs-button.tfs-danger { border-color: rgba(217, 83, 79, 0.45); color: #d9534f; background: rgba(217, 83, 79, 0.08); }
+.tfs-button.tfs-quiet { color: var(--tfs-muted); }
+
+.tfs-feedback { margin: 0; min-height: 1.2em; color: var(--tfs-muted); font-size: 0.8em; overflow-wrap: anywhere; }
+.tfs-feedback.tfs-error { color: #d9534f; }
+
+.tfs-settings {
+  border: 1px solid var(--tfs-border);
+  border-radius: 10px;
+  background: var(--tfs-surface);
+  overflow: hidden;
+}
+.tfs-settings-summary {
+  cursor: pointer;
+  padding: 10px 12px;
+  font-size: 0.84em;
+  font-weight: 600;
+  user-select: none;
+}
+.tfs-settings-body { padding: 0 12px 12px; display: flex; flex-direction: column; gap: 6px; }
+
+.tfs-field { display: flex; flex-direction: column; gap: 4px; font-size: 0.82em; }
+.tfs-field-title { font-weight: 550; }
+.tfs-input {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid var(--tfs-border);
+  border-radius: 7px;
+  background: var(--panel, transparent);
+  color: var(--tfs-text);
+  font: inherit;
+  font-size: 0.95em;
+  padding: 6px 8px;
+}
+.tfs-input:focus { outline: 2px solid color-mix(in srgb, var(--tfs-accent) 45%, transparent); outline-offset: 1px; }
+.tfs-input:disabled { opacity: 0.55; }
+.tfs-hint { margin: 0 0 4px; color: var(--tfs-muted); font-size: 0.76em; line-height: 1.4; }
+.tfs-settings-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+
+.tfs-devices { display: flex; flex-direction: column; gap: 8px; }
+.tfs-devices-title { margin: 0; font-size: 0.88em; font-weight: 600; }
+.tfs-table { width: 100%; border-collapse: collapse; font-size: 0.78em; table-layout: fixed; }
+.tfs-table th, .tfs-table td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--tfs-border); vertical-align: top; overflow-wrap: anywhere; }
+.tfs-table th { color: var(--tfs-muted); font-weight: 550; font-size: 0.92em; }
+.tfs-table tr:last-child td { border-bottom: 0; }
+.tfs-device-local td { background: color-mix(in srgb, var(--tfs-accent) 6%, transparent); }
+.tfs-tag { display: inline-block; border-radius: 999px; padding: 1px 7px; font-size: 0.85em; color: var(--tfs-accent); background: color-mix(in srgb, var(--tfs-accent) 14%, transparent); }
+.tfs-file { font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace; font-size: 0.92em; color: var(--tfs-muted); }
+.tfs-empty { color: var(--tfs-muted); text-align: center; padding: 12px; }
+
+.tfs-note { margin: 0; color: var(--tfs-muted); font-size: 0.76em; line-height: 1.55; }
+.tfs-note-quiet { opacity: 0.85; }
+
+.tfs-compact .tfs-settings,
+.tfs-compact .tfs-devices,
+.tfs-compact .tfs-note { display: none; }
+.tfs-compact { padding: 12px; gap: 10px; }
+.tfs-compact .tfs-grid { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+
+@media (max-width: 520px) {
+  .tfs-panel { padding: 12px; }
+  .tfs-grid { grid-template-columns: 1fr; }
+  .tfs-table { font-size: 0.74em; }
+  .tfs-table th:nth-child(4), .tfs-table td:nth-child(4) { display: none; }
+}

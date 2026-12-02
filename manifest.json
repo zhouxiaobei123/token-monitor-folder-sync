@@ -1,0 +1,182 @@
+{
+  "tmApi": 1,
+  "id": "folder-sync",
+  "name": {
+    "en": "Folder sync",
+    "zh-CN": "文件夹同步",
+    "zh-TW": "資料夾同步"
+  },
+  "description": {
+    "en": "Sync Token Monitor across devices through a Verysync (or any file-sync) folder. Runs a loopback Hub and relays one snapshot per device.",
+    "zh-CN": "通过微力同步（或任意文件同步）文件夹在多台设备间同步 Token Monitor。内置本地 Hub，每台设备写入一份快照。",
+    "zh-TW": "透過微力同步（或任意檔案同步）資料夾在多台裝置間同步 Token Monitor。內建本機 Hub，每台裝置寫入一份快照。"
+  },
+  "version": "1.0.0",
+  "author": "Token Monitor folder-sync",
+  "ui": "ui.mjs",
+  "backend": "backend.cjs",
+  "css": [
+    "panel.css"
+  ],
+  "background": true,
+  "backgroundDescription": {
+    "en": "Keeps the local Hub and folder relay running so Token Monitor can upload and receive device snapshots while the plugin page is closed. Token Monitor must remain running.",
+    "zh-CN": "在插件页面关闭后继续运行本地 Hub 和文件夹中继，让 Token Monitor 持续上传并接收设备快照。Token Monitor 必须保持运行。",
+    "zh-TW": "在插件頁面關閉後繼續執行本機 Hub 和資料夾中繼，讓 Token Monitor 持續上傳並接收裝置快照。Token Monitor 必須保持執行。"
+  },
+  "category": "automation",
+  "engines": {
+    "tokenMonitor": ">=0.102.0"
+  },
+  "settings": {
+    "version": 1,
+    "fields": [
+      {
+        "id": "folder",
+        "type": "string",
+        "label": {
+          "en": "Sync folder",
+          "zh-CN": "同步文件夹",
+          "zh-TW": "同步資料夾"
+        },
+        "description": {
+          "en": "Absolute path to the shared folder. Use the same Verysync folder on every device, with each device's own local path.",
+          "zh-CN": "共享文件夹的绝对路径。每台设备使用同一个微力同步文件夹，但填写各自的本地路径。",
+          "zh-TW": "共享資料夾的絕對路徑。每台裝置使用同一個微力同步資料夾，但填寫各自的本機路徑。"
+        },
+        "default": "",
+        "maxLength": 4096
+      },
+      {
+        "id": "port",
+        "type": "number",
+        "label": {
+          "en": "Local Hub port",
+          "zh-CN": "本地 Hub 端口",
+          "zh-TW": "本機 Hub 埠"
+        },
+        "description": {
+          "en": "Loopback port for the plugin's Hub. Default 17390; avoid Token Monitor's Host-mode port (default 17321).",
+          "zh-CN": "插件本地 Hub 的环回端口。默认 17390；请避开 Token Monitor Host 模式的端口（默认 17321）。",
+          "zh-TW": "外掛本機 Hub 的迴環埠。預設 17390；請避開 Token Monitor Host 模式的埠（預設 17321）。"
+        },
+        "default": 17390,
+        "integer": true,
+        "min": 1024,
+        "max": 65535
+      },
+      {
+        "id": "minWriteIntervalMs",
+        "type": "number",
+        "label": {
+          "en": "Minimum write interval (ms)",
+          "zh-CN": "最小写入间隔（毫秒）",
+          "zh-TW": "最小寫入間隔（毫秒）"
+        },
+        "description": {
+          "en": "Coalesces frequent live uploads before writing a snapshot. Default 15000 ms.",
+          "zh-CN": "合并频繁的实时上传后再写快照。默认 15000 毫秒。",
+          "zh-TW": "合併頻繁的即時上傳後再寫快照。預設 15000 毫秒。"
+        },
+        "default": 15000,
+        "integer": true,
+        "min": 2000,
+        "max": 600000
+      },
+      {
+        "id": "pollMs",
+        "type": "number",
+        "label": {
+          "en": "Folder scan interval (ms)",
+          "zh-CN": "文件夹扫描间隔（毫秒）",
+          "zh-TW": "資料夾掃描間隔（毫秒）"
+        },
+        "description": {
+          "en": "Fallback polling interval in addition to folder watching. Default 5000 ms.",
+          "zh-CN": "文件夹监听之外的兜底扫描间隔。默认 5000 毫秒。",
+          "zh-TW": "資料夾監聽之外的備援掃描間隔。預設 5000 毫秒。"
+        },
+        "default": 5000,
+        "integer": true,
+        "min": 1000,
+        "max": 60000
+      }
+    ]
+  },
+  "views": [
+    {
+      "id": "panel",
+      "title": {
+        "en": "Folder sync",
+        "zh-CN": "文件夹同步",
+        "zh-TW": "資料夾同步"
+      },
+      "surfaces": [
+        "home",
+        "page",
+        "settings"
+      ],
+      "defaultSurfaces": [
+        "page"
+      ]
+    }
+  ],
+  "defaults": {
+    "background": true
+  },
+  "files": [
+    "backend.cjs",
+    "i18n.mjs",
+    "lib/appSync.cjs",
+    "lib/relay.cjs",
+    "LICENSE",
+    "NOTICE",
+    "panel.css",
+    "README.md",
+    "README.zh-CN.md",
+    "ui.mjs",
+    "vendor/hub/server.js",
+    "vendor/LICENSE-token-monitor",
+    "vendor/shared/clientHealth.js",
+    "vendor/shared/config.js",
+    "vendor/shared/currency.js",
+    "vendor/shared/deviceKind.js",
+    "vendor/shared/fixedRangeSync.js",
+    "vendor/shared/fixedRangeUploads.js",
+    "vendor/shared/history.js",
+    "vendor/shared/http.js",
+    "vendor/shared/hubBuildIdentity.js",
+    "vendor/shared/hubBuildRegistry.json",
+    "vendor/shared/hubDelta.js",
+    "vendor/shared/hubProtocol.js",
+    "vendor/shared/limits/core.js",
+    "vendor/shared/limits/products.js",
+    "vendor/shared/limits/providerPolicies.js",
+    "vendor/shared/limits/providers.js",
+    "vendor/shared/projectKey.js",
+    "vendor/shared/projectPages.js",
+    "vendor/shared/providers/alibaba/corePolicy.js",
+    "vendor/shared/providers/antigravity/corePolicy.js",
+    "vendor/shared/providers/codex/corePolicy.js",
+    "vendor/shared/providers/copilot/corePolicy.js",
+    "vendor/shared/providers/cursor/corePolicy.js",
+    "vendor/shared/providers/devin/paths.js",
+    "vendor/shared/providers/dsh/paths.js",
+    "vendor/shared/providers/minimax/corePolicy.js",
+    "vendor/shared/providers/muse/corePolicy.js",
+    "vendor/shared/providers/opencode/corePolicy.js",
+    "vendor/shared/providers/opendesign/corePolicy.js",
+    "vendor/shared/providers/qoder/corePolicy.js",
+    "vendor/shared/providers/reasonix/paths.js",
+    "vendor/shared/providers/reasonix/sessionGuard.js",
+    "vendor/shared/providers/workbuddy/corePolicy.js",
+    "vendor/shared/providers/workbuddy/identity.js",
+    "vendor/shared/sessionActivityProviders.js",
+    "vendor/shared/sessionLive.js",
+    "vendor/shared/subscriptionDisplay.js",
+    "vendor/shared/syncContent.js",
+    "vendor/shared/syncUploadInterval.js",
+    "vendor/shared/uploadDelta.js",
+    "vendor/shared/usage.js"
+  ]
+}
